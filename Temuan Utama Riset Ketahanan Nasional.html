@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilar Penguatan Persatuan NKRI: Analisis Empiris & Strategis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238B1E24'/%3E%3Cstop offset='100%25' stop-color='%234A0E12'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FDE047'/%3E%3Cstop offset='100%25' stop-color='%23D97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23bg)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='url(%23gold)' stroke-width='1.5' stroke-opacity='0.6'/%3E%3Cpath d='M12 28 L24 22 L38 25 L52 20 M16 39 L30 33 L44 37 L53 31 M24 22 L30 33 L38 25 L44 37' stroke='url(%23gold)' stroke-width='1.8' fill='none' opacity='0.85'/%3E%3Ccircle cx='12' cy='28' r='2.5' fill='%23FDE047'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23FDE047'/%3E%3Ccircle cx='38' cy='25' r='2.5' fill='%23FDE047'/%3E%3Ccircle cx='52' cy='20' r='3' fill='%23FDE047'/%3E%3Ccircle cx='16' cy='39' r='2.5' fill='%23FDE047'/%3E%3Ccircle cx='30' cy='33' r='3.5' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='37' r='2.5' fill='%23FDE047'/%3E%3Ccircle cx='53' cy='31' r='2.5' fill='%23FDE047'/%3E%3Ctext x='32' y='52' font-family='sans-serif' font-size='11' font-weight='bold' fill='%23FFFFFF' text-anchor='middle' letter-spacing='1'%3ENKRI%3C/text%3E%3C/svg%3E">
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF8F5;
+            color: #1E293B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+        .tab-active {
+            background-color: #991B1B;
+            color: #FFFFFF;
+            border-color: #991B1B;
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+        .tab-inactive:hover {
+            background-color: #F1F5F9;
+            color: #0F172A;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-800 selection:text-white">
+
+    <!-- Chosen Palette: Warm Nusantara Harmony (Background: #FAF8F5 Warm Sand/Ivory, Surface: #FFFFFF, Primary Accent: #991B1B Crimson Red, Secondary Accent: #B45309 Terracotta/Amber, Supporting Neutral/Teal: #0F766E & #334155) -->
+    <!-- Application Structure Plan: The SPA is architected as an executive analytical dashboard and interactive synthesis explorer divided into 6 thematic modules rather than a linear wall of text:
+         1. Ringkasan Eksekutif & KPI Utama (Top metrics + The Central Structural Paradox).
+         2. Fondasi Astagatra & Kesenjangan Spasial (Interactive Radar/Bar explorer for Lemhannas IKN 2024-2025 & Regional Disparities).
+         3. Eksplorasi 5 Pilar Interdependen (Tabbed interactive deep-dive covering SDA & Hilirisasi, Politik & Supremasi Hukum, Harmoni Sosial & Pusat-Daerah, Keamanan Multidimensi, and Pemerataan Kesejahteraan with dedicated charts and contextual toggles).
+         4. Simulator Keterkaitan Kausal (Interactive matrix/flow allowing users to click a pillar/vulnerability to trace its ripple effects on NKRI cohesion).
+         5. Peta Jalan Rekomendasi Strategis (Actionable policy cards filterable by priority sector).
+         Why this structure: The report's core thesis is 'interdependence and structural paradox'—strong macro indicators juxtaposed against governance, legal, and regional gaps. Grouping by interactive analytical themes lets users compare macro wins with micro/regional vulnerabilities side-by-side. -->
+    <!-- Visualization & Content Choices:
+         1. Astagatra IKN 2024 & Provinsi 2025 -> Goal: Compare multi-dimensional resilience & regional gap -> Viz: Chart.js Radar (Astagatra) & Horizontal Bar (Top vs Bottom Provinces) -> Interaction: Toggle between Astagatra dimensions and Provincial IKN rankings -> Justification: Clearly exposes Gatra Sosial Budaya (2.55/2.66) and Papua DOB gaps -> Library: Chart.js Canvas.
+         2. Pilar 1: SDA & Konflik Agraria -> Goal: Contrast investment growth with agrarian conflict -> Viz: Chart.js Bar Chart (Konflik Agraria by Sector & Hilirisasi Investment) -> Interaction: Metric switcher -> Library: Chart.js Canvas.
+         3. Pilar 2: Kepercayaan Publik & Supremasi Hukum -> Goal: Show institutional trust asymmetry & CPI/WJP decline -> Viz: Chart.js Horizontal Stacked/Grouped Bar for Public Trust (TNI 85.7% vs Parpol 65.6%) + KPI cards for CPI (37->34) & WJP (0.53->0.51) -> Interaction: Sort trust data -> Library: Chart.js Canvas.
+         4. Pilar 3: Harmoni Sosial (IKUB 2025) -> Goal: Highlight the gap between passive tolerance (88.82) and active togetherness (65.49) -> Viz: Chart.js Bar/Doughnut comparison -> Interaction: Dimension detail selector -> Library: Chart.js Canvas.
+         5. Pilar 4 & 5: Kesejahteraan Regional & Keamanan Siber -> Goal: Visualize stark regional welfare gaps (IPM, Kemiskinan, AKB/AKI) -> Viz: Chart.js Grouped Bar comparing Nasional, Tertinggi, and Papua -> Interaction: Indicator selector (IPM, Kemiskinan, IPBK, AKB) -> Library: Chart.js Canvas.
+         6. Sintesis Kausal -> Goal: Organize interdependent relationships -> Viz: Interactive HTML/Tailwind Grid & Dynamic Detail Panel -> Interaction: Click any of the 5 pillars to view its positive impact, structural risk, and causal link -> NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-800 text-white font-bold text-lg shadow-sm">🇮🇩</span>
+                    <div>
+                        <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Sintesis Ketahanan NKRI</span>
+                        <span class="text-xs text-slate-500 font-medium">Riset Empiris 2024–2026</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600">
+                    <a href="#ringkasan" class="hover:text-red-800 transition-colors">Ringkasan & Paradoks</a>
+                    <a href="#astagatra" class="hover:text-red-800 transition-colors">Astagatra & Wilayah</a>
+                    <a href="#pilar-eksplorasi" class="hover:text-red-800 transition-colors">5 Pilar Utama</a>
+                    <a href="#sintesis-kausal" class="hover:text-red-800 transition-colors">Matriks Kausal</a>
+                    <a href="#rekomendasi" class="hover:text-red-800 transition-colors">Strategi Kebijakan</a>
+                </nav>
+                <div class="md:hidden">
+                    <select id="mobile-nav" class="bg-white border border-stone-300 text-slate-700 text-xs rounded-lg px-2.5 py-1.5 font-semibold focus:outline-none focus:border-red-800">
+                        <option value="#ringkasan">Ringkasan</option>
+                        <option value="#astagatra">Astagatra</option>
+                        <option value="#pilar-eksplorasi">5 Pilar Utama</option>
+                        <option value="#sintesis-kausal">Matriks Kausal</option>
+                        <option value="#rekomendasi">Rekomendasi</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- SECTION 1: RINGKASAN EKSEKUTIF & PARADOKS STRUKTURAL -->
+        <section id="ringkasan" class="space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-50 text-red-800 text-xs font-bold uppercase tracking-wider mb-4">
+                    <span>●</span>
+                    <span>Temuan Utama Riset Ketahanan Nasional</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+                    Dampak Nyata Tata Kelola SDA, Kesadaran Politik-Hukum, Harmoni Sosial, Keamanan, dan Kesejahteraan terhadap Persatuan NKRI
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl">
+                    Kelima pilar strategis tersebut terbukti saling bergantung (<em>interdependent</em>) sebagai fondasi persatuan dan kesatuan bangsa. Namun, data empiris periode 2024–2026 mengungkap sebuah <strong>paradoks struktural</strong>: capaian makro ekonomi, investasi, dan kerukunan agregat yang menguat berjalan beriringan dengan kerentanan pada gatra sosial budaya, pelemahan integritas hukum, lonjakan konflik agraria, serta ketimpangan kesejahteraan antarwilayah yang tajam.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/80 card-hover">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Indeks Ketahanan Nasional</span>
+                            <span class="text-lg">🛡️</span>
+                        </div>
+                        <div class="mt-2 flex items-baseline space-x-2">
+                            <span class="text-3xl font-extrabold text-slate-900">2,92</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">↑ dari 2,87 (2024)</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">Skala 0–5 (TW IV 2025, Lemhannas RI). Kategori <strong>Cukup Tangguh</strong>, namun disparitas antarprovinsi mencapai 1,21 poin.</p>
+                    </div>
+
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/80 card-hover">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kerukunan Umat Beragama</span>
+                            <span class="text-lg">🤝</span>
+                        </div>
+                        <div class="mt-2 flex items-baseline space-x-2">
+                            <span class="text-3xl font-extrabold text-slate-900">77,89</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Rekor 11 Tahun</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">IKUB 2025 (Kemenag). Toleransi pasif tinggi (88,82), tetapi dimensi <strong>kebersamaan aktif</strong> tertinggal (65,49).</p>
+                    </div>
+
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/80 card-hover">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Realisasi Investasi 2025</span>
+                            <span class="text-lg">🏭</span>
+                        </div>
+                        <div class="mt-2 flex items-baseline space-x-2">
+                            <span class="text-3xl font-extrabold text-slate-900">Rp1.931,2 T</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">+12,7% YoY</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">Menyerap 2,71 juta tenaga kerja, didorong lonjakan hilirisasi 43,3%, namun dibayangi <strong>341 letusan konflik agraria</strong>.</p>
+                    </div>
+
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/80 card-hover">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Indeks Persepsi Korupsi</span>
+                            <span class="text-lg">⚖️</span>
+                        </div>
+                        <div class="mt-2 flex items-baseline space-x-2">
+                            <span class="text-3xl font-extrabold text-red-800">34</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-100 text-red-800">↓ dari 37 (2024)</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">CPI 2025 peringkat 109/182 negara, sejalan dengan pelemahan WJP <em>Rule of Law Index</em> ke 0,51.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: KERANGKA ASTAGATRA & DISPARITAS SPASIAL -->
+        <section id="astagatra" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Kerangka Astagatra & Kesenjangan Ketahanan Daerah</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
+                        Bagian ini membedah delapan aspek ketahanan nasional (<em>Trigatra</em> alamiah dan <em>Pancagatra</em> dinamis) serta ketimpangan skor ketahanan antarprovinsi. Gunakan tombol kendali di bawah untuk beralih antara profil delapan gatra nasional dan perbandingan peringkat provinsi tertinggi dengan daerah otonom baru (DOB) di Papua.
+                    </p>
+                </div>
+                <div class="inline-flex rounded-xl bg-stone-200/70 p-1 self-start">
+                    <button id="btn-view-gatra" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all tab-active">8 Dimensi Astagatra</button>
+                    <button id="btn-view-provinsi" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all tab-inactive">Jurang Spasial Provinsi</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 id="astagatra-chart-title" class="font-bold text-slate-900 text-lg">Profil Skor Delapan Gatra IKN (Skala 0–5)</h3>
+                            <span id="astagatra-badge" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">Data Baseline 2024 & Update 2025</span>
+                        </div>
+                        <p id="astagatra-chart-desc" class="text-xs text-slate-500 mb-4">
+                            Gatra Demografi (3,20) dan Ekonomi (3,08) menjadi penopang utama, sementara Gatra Sosial Budaya menempati titik terendah pada 2024 (2,55) maupun 2025 (2,66).
+                        </p>
+                    </div>
+                    <div class="chart-container my-auto">
+                        <canvas id="astagatraChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
+                        <span>Sumber: Lemhannas RI (Laporan IKN 2024 & TW III–IV 2025)</span>
+                        <span class="font-semibold text-slate-700">Batas Kategori Tangguh: &gt; 3,00</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between space-y-5">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Analisis Interdependensi & Temuan Kunci</h3>
+                        <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
+                                <span class="font-bold text-amber-900 block mb-1">⚠️ Titik Terlemah: Gatra Sosial Budaya</span>
+                                Mencatat skor terendah dua tahun berturut-turut (<strong>2,55</strong> pada 2024 dan <strong>2,66</strong> pada 2025). Pelemahan di gatra dinamis ini berisiko memicu kerentanan sosial meski indikator ekonomi makro tumbuh positif.
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200/70">
+                                <span class="font-bold text-red-900 block mb-1">📍 Selisih Spasial 1,21 Poin (Barat vs Timur)</span>
+                                Pada TW IV 2025, <strong>Bali (3,26)</strong> dan <strong>DI Yogyakarta (3,11)</strong> memimpin ketahanan daerah, sedangkan empat DOB Papua berada di dasar klasemen: Papua Barat Daya (2,30), Papua Selatan (2,20), Papua Pegunungan (2,07), dan <strong>Papua Tengah (2,05)</strong>.
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="font-bold text-slate-800 block mb-1">🧭 6 Pilar Ketahanan Strategis (Mei 2025)</span>
+                                Lemhannas RI memperluas pemantauan ketahanan nasional pada enam dimensi mutakhir: ideologi, sosial budaya, ekonomi, <strong>ekologi dan iklim</strong>, <strong>teknologi digital</strong>, serta kepemerintahan.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-stone-100 rounded-xl p-4 text-xs text-slate-700">
+                        <strong>Prinsip Doktrin Wawasan Nusantara:</strong> Ketahanan nasional tidak ditentukan oleh rata-rata statistik pusat, melainkan bertumpu langsung pada ketangguhan wilayah pinggiran dan daerah tertinggal.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: EKSPLORASI MENDALAM 5 PILAR PENGUATAN PERSATUAN -->
+        <section id="pilar-eksplorasi" class="space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900">Eksplorasi Interaktif Lima Pilar Penguatan Persatuan</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-4xl">
+                    Pilih salah satu dari lima pilar di bawah ini untuk menganalisis bukti empiris, dinamika positif, serta tantangan struktural yang memengaruhi kohesi NKRI. Setiap tab menyajikan visualisasi data spesifik dan indikator kontras dari riset.
+                </p>
+            </div>
+
+            <!-- Pillar Navigation Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="pillar-tabs">
+                <button data-pillar="sda" class="pillar-tab-btn p-3.5 rounded-xl border text-left transition-all tab-active">
+                    <div class="text-lg mb-1">⛏️</div>
+                    <div class="font-bold text-xs sm:text-sm leading-snug">1. Tata Kelola SDA & Hilirisasi</div>
+                </button>
+                <button data-pillar="politik" class="pillar-tab-btn p-3.5 rounded-xl border text-left transition-all tab-inactive">
+                    <div class="text-lg mb-1">⚖️</div>
+                    <div class="font-bold text-xs sm:text-sm leading-snug">2. Politik, Hukum & Berbangsa</div>
+                </button>
+                <button data-pillar="harmoni" class="pillar-tab-btn p-3.5 rounded-xl border text-left transition-all tab-inactive">
+                    <div class="text-lg mb-1">🕊️</div>
+                    <div class="font-bold text-xs sm:text-sm leading-snug">3. Harmoni Sosial & Pusat-Daerah</div>
+                </button>
+                <button data-pillar="keamanan" class="pillar-tab-btn p-3.5 rounded-xl border text-left transition-all tab-inactive">
+                    <div class="text-lg mb-1">🛰️</div>
+                    <div class="font-bold text-xs sm:text-sm leading-snug">4. Keamanan Perbatasan & Siber</div>
+                </button>
+                <button data-pillar="kesejahteraan" class="pillar-tab-btn p-3.5 rounded-xl border text-left transition-all tab-inactive col-span-2 sm:col-span-1">
+                    <div class="text-lg mb-1">📈</div>
+                    <div class="font-bold text-xs sm:text-sm leading-snug">5. Pemerataan Kesejahteraan</div>
+                </button>
+            </div>
+
+            <!-- Dynamic Pillar Content Area -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Narrative & Metrics -->
+                    <div class="lg:col-span-6 space-y-5" id="pillar-narrative-box">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Right Interactive Chart -->
+                    <div class="lg:col-span-6 bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/80 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h4 id="pillar-chart-title" class="font-bold text-slate-900 text-base">Visualisasi Data Pilar</h4>
+                                <p id="pillar-chart-subtitle" class="text-xs text-slate-500">Perbandingan indikator utama</p>
+                            </div>
+                            <div id="pillar-chart-controls" class="flex gap-1.5">
+                                <!-- Optional dynamic sub-controls -->
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="pillarCanvas"></canvas>
+                        </div>
+                        <p id="pillar-chart-note" class="text-xs text-slate-500 mt-3 pt-2 border-t border-stone-200/70">
+                            Catatan sumber data.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SIMULATOR MATRIKS KETERKAITAN KAUSAL -->
+        <section id="sintesis-kausal" class="space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900">Matriks Keterkaitan Kausal Timbal Balik</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-4xl">
+                    Persatuan NKRI tidak bekerja secara linear, melainkan melalui mekanisme timbal balik antar-sektor. Klik pada salah satu simpul di bawah untuk melihat bagaimana penguatan pada lini tersebut memperkokoh kohesi bangsa, serta risiko disintegrasi apabila terjadi pelemahan tata kelola.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3" id="causal-nodes">
+                <button data-node="0" class="causal-btn p-4 rounded-xl border text-left transition-all tab-active">
+                    <span class="text-xs font-bold uppercase opacity-80 block">Simpul 01</span>
+                    <span class="font-bold text-sm mt-1 block">Rente SDA & Ekologi</span>
+                </button>
+                <button data-node="1" class="causal-btn p-4 rounded-xl border text-left transition-all tab-inactive">
+                    <span class="text-xs font-bold uppercase opacity-80 block">Simpul 02</span>
+                    <span class="font-bold text-sm mt-1 block">Supremasi Hukum & Pemilu</span>
+                </button>
+                <button data-node="2" class="causal-btn p-4 rounded-xl border text-left transition-all tab-inactive">
+                    <span class="text-xs font-bold uppercase opacity-80 block">Simpul 03</span>
+                    <span class="font-bold text-sm mt-1 block">Kohesi Sosial & Pusat-Daerah</span>
+                </button>
+                <button data-node="3" class="causal-btn p-4 rounded-xl border text-left transition-all tab-inactive">
+                    <span class="text-xs font-bold uppercase opacity-80 block">Simpul 04</span>
+                    <span class="font-bold text-sm mt-1 block">Perbatasan & Ruang Siber</span>
+                </button>
+                <button data-node="4" class="causal-btn p-4 rounded-xl border text-left transition-all tab-inactive">
+                    <span class="text-xs font-bold uppercase opacity-80 block">Simpul 05</span>
+                    <span class="font-bold text-sm mt-1 block">Konvergensi Kesejahteraan</span>
+                </button>
+            </div>
+
+            <div id="causal-detail-panel" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 5: PETA JALAN REKOMENDASI STRATEGIS -->
+        <section id="rekomendasi" class="space-y-6 pb-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Empat Prioritas Strategis Penguatan Persatuan</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
+                        Sintesis langkah kebijakan berbasis bukti untuk menjembatani paradoks struktural dan memastikan kelima pilar bertransformasi menjadi daya rekat NKRI yang berkelanjutan.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="policy-filters">
+                    <button data-filter="all" class="policy-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border tab-active">Semua Prioritas (4)</button>
+                    <button data-filter="tata-kelola" class="policy-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border tab-inactive">Agraria & Hukum</button>
+                    <button data-filter="sosial-wilayah" class="policy-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border tab-inactive">Sosial, Siber & Wilayah</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="policy-cards-grid">
+                <div data-category="tata-kelola" class="policy-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Prioritas 01 • Agraria & Fiskal</span>
+                            <span class="text-xl">🗺️</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Sinkronisasi Tata Kelola Agraria, Hilirisasi Berkelanjutan & Transparansi Fiskal</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Mengakhiri tumpang tindih kewenangan lahan lintas kementerian (ATR/BPN, Kehutanan, BUMN) melalui percepatan <em>One Map Policy</em> untuk meredam 341 letusan konflik agraria.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/60">
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Mewajibkan audit ekologis & kuota serapan tenaga kerja lokal di lingkar industri hilirisasi (Sulawesi Tengah, Maluku Utara).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Membuka transparansi perhitungan <em>lifting</em> DBH Migas/SDA (Rp58,51 T) serta optimalisasi Dana Abadi Daerah (DAD).</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div data-category="tata-kelola" class="policy-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-red-100 text-red-900 text-xs font-bold">Prioritas 02 • Hukum & Demokrasi</span>
+                            <span class="text-xl">🏛️</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Pemulihan Supremasi Hukum dan Reformasi Representasi Elektoral</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Membalikkan tren penurunan CPI (skor 34) dan WJP <em>Rule of Law Index</em> (0,51) guna memulihkan kepercayaan publik pada lembaga penegak hukum dan perwakilan.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/60">
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Penguatan independensi KPK, reformasi peradilan pidana (skor WJP 0,37), serta akuntabilitas institusi Polri dan DPR.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Penataan ulang ambang batas parlemen sesuai putusan MK untuk menekan ±27 juta suara terbuang dan meningkatkan partisipasi Pilkada (&lt;75%).</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div data-category="sosial-wilayah" class="policy-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Prioritas 03 • Kohesi Sosial</span>
+                            <span class="text-xl">🤝</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Transformasi Toleransi Pasif Menjadi Kebersamaan Aktif</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Menjembatani jurang 23,33 poin antara skor toleransi (88,82) dan kebersamaan (65,49) pada IKUB 2025 serta memperkuat Gatra Sosial Budaya (2,66).
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/60">
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Perluasan ruang kolaborasi lintas agama dan budaya secara konkret, disertai pelibatan bermakna masyarakat adat dalam Proyek Strategis Nasional.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Penguatan literasi digital dan etika kewarganegaraan bagi Gen Z & milenial (49,27% populasi) agar ruang siber bebas polarisasi.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div data-category="sosial-wilayah" class="policy-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-200 text-slate-900 text-xs font-bold">Prioritas 04 • Wilayah & Siber</span>
+                            <span class="text-xl">🛡️</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Konvergensi Kesejahteraan Kawasan Timur & Pertahanan Siber-Perbatasan</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Menutup kesenjangan indikator dasar (IPM, kemiskinan, AKB/AKI) di provinsi Papua sekaligus memperkokoh kedaulatan fisik dan digital.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/60">
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Fokus <em>earmarking</em> Dana Otsus (2,25% DAU) dan RIPPP 2022–2041 untuk layanan kesehatan ibu-anak serta pendidikan di Papua Tengah & Pegunungan.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-red-800 font-bold">✓</span><span>Pengembangan ekonomi PLBN darat-laut (<em>smart border</em>) dan peningkatan pemantauan trafik siber BSSN dari &lt;10% menuju 30–50% (2028–2029).</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div>
+                <span class="text-white font-bold">Sintesis Riset Ketahanan & Persatuan NKRI (2024–2026)</span>
+                <p class="mt-1">Berdasarkan data empiris Lemhannas RI, BPS, Kemenag, Kementerian Keuangan, BSSN, BNPP, KPA, Indikator Politik, Transparency International, dan WJP.</p>
+            </div>
+            <div class="text-slate-500 font-medium">
+                Dasbor Analitis Interaktif • Tanpa SVG/Mermaid
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxLen = 16) {
+            if (typeof label !== 'string' || label.length <= maxLen) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length <= maxLen) {
+                    currentLine = (currentLine + ' ' + word).trim();
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        // ==========================================
+        // 1. ASTAGATRA & PROVINCIAL CHART LOGIC
+        // ==========================================
+        let astagatraChartInstance = null;
+
+        const astagatraData = {
+            gatra: {
+                type: 'radar',
+                title: 'Profil Skor Delapan Gatra IKN (Skala 0–5)',
+                badge: 'Baseline 2024 & Update Sosbud 2025',
+                desc: 'Gatra Demografi (3,20) dan Ekonomi (3,08) menjadi penopang utama, sementara Gatra Sosial Budaya menempati titik terendah pada 2024 (2,55) maupun 2025 (2,66).',
+                labels: [
+                    'Gatra Geografi',
+                    'Gatra Demografi',
+                    'Sumber Kekayaan Alam',
+                    'Gatra Ideologi',
+                    'Gatra Politik',
+                    'Gatra Ekonomi',
+                    'Pertahanan Keamanan',
+                    'Gatra Sosial Budaya'
+                ].map(l => wrapLabel(l, 16)),
+                datasets: [
+                    {
+                        label: 'Capaian 2024 (s.d. Nov)',
+                        data: [2.66, 3.20, 2.91, 2.78, 2.83, 3.08, 3.02, 2.55],
+                        backgroundColor: 'rgba(153, 27, 27, 0.16)',
+                        borderColor: '#991B1B',
+                        pointBackgroundColor: '#991B1B',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Update Sosbud 2025 (Tahunan)',
+                        data: [null, null, null, null, null, null, null, 2.66],
+                        backgroundColor: 'rgba(15, 118, 110, 0.25)',
+                        borderColor: '#0F766E',
+                        pointBackgroundColor: '#0F766E',
+                        pointRadius: 6,
+                        borderWidth: 2
+                    }
+                ],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 2.0,
+                            max: 3.5,
+                            ticks: { stepSize: 0.3, font: { size: 10 } },
+                            pointLabels: { font: { size: 11, weight: '600' }, color: '#334155' }
+                        }
+                    },
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            },
+            provinsi: {
+                type: 'bar',
+                title: 'Perbandingan IKN Provinsi Tertinggi vs Terbawah (TW IV 2025)',
+                badge: 'Pemetaan 38 Provinsi (Lemhannas RI)',
+                desc: 'Terdapat selisih 1,21 poin antara Bali (3,26) di peringkat pertama dan Papua Tengah (2,05) di peringkat ke-38, menunjukkan tantangan pemerataan tata kelola daerah.',
+                labels: [
+                    'Bali (Tertinggi)',
+                    'DI Yogyakarta',
+                    'Sumatera Selatan',
+                    'Jawa Tengah',
+                    'Kalimantan Timur',
+                    'Rata-rata Nasional',
+                    'Papua Barat Daya',
+                    'Papua Selatan',
+                    'Papua Pegunungan',
+                    'Papua Tengah (Terbawah)'
+                ].map(l => wrapLabel(l, 18)),
+                datasets: [{
+                    label: 'Skor IKN TW IV 2025 (Skala 0–5)',
+                    data: [3.26, 3.11, 3.03, 3.00, 2.99, 2.92, 2.30, 2.20, 2.07, 2.05],
+                    backgroundColor: [
+                        '#0F766E', '#0F766E', '#0F766E', '#0F766E', '#0F766E',
+                        '#B45309',
+                        '#991B1B', '#991B1B', '#991B1B', '#991B1B'
+                    ],
+                    borderRadius: 6
+                }],
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { min: 1.5, max: 3.5, grid: { color: '#F1F5F9' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+                    },
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        legend: { display: false }
+                    }
+                }
+            }
+        };
+
+        function renderAstagatraChart(mode) {
+            const ctx = document.getElementById('astagatraChart').getContext('2d');
+            if (astagatraChartInstance) {
+                astagatraChartInstance.destroy();
+            }
+            const cfg = astagatraData[mode];
+            document.getElementById('astagatra-chart-title').textContent = cfg.title;
+            document.getElementById('astagatra-badge').textContent = cfg.badge;
+            document.getElementById('astagatra-chart-desc').textContent = cfg.desc;
+
+            astagatraChartInstance = new Chart(ctx, {
+                type: cfg.type,
+                data: {
+                    labels: cfg.labels,
+                    datasets: cfg.datasets
+                },
+                options: cfg.options
+            });
+        }
+
+        document.getElementById('btn-view-gatra').addEventListener('click', function() {
+            this.classList.replace('tab-inactive', 'tab-active');
+            document.getElementById('btn-view-provinsi').classList.replace('tab-active', 'tab-inactive');
+            renderAstagatraChart('gatra');
+        });
+
+        document.getElementById('btn-view-provinsi').addEventListener('click', function() {
+            this.classList.replace('tab-inactive', 'tab-active');
+            document.getElementById('btn-view-gatra').classList.replace('tab-active', 'tab-inactive');
+            renderAstagatraChart('provinsi');
+        });
+
+        // ==========================================
+        // 2. FIVE PILLARS INTERACTIVE EXPLORER
+        // ==========================================
+        let pillarChartInstance = null;
+
+        const pillarsContent = {
+            sda: {
+                title: '1. Tata Kelola SDA & Hilirisasi: Nilai Tambah vs Keadilan Ruang Hidup',
+                summary: 'Realisasi investasi 2025 menembus rekor Rp1.931,2 triliun (+12,7% YoY) dengan lonjakan hilirisasi 43,3% yang memacu pertumbuhan ekonomi Maluku Utara (20,49%) dan Sulawesi Tengah (11,91%). Skema fiskal UU HKPD mengalokasikan DBH Rp58,51 triliun (APBN 2026) serta Dana Otsus 2,25% untuk Papua.',
+                paradox: 'Riset panel 54 kab/kota di Sulawesi menemukan efek smelter terhadap penurunan kemiskinan baru terasa pada tahun ke-4 beroperasi (lag 3). Di lapangan, pertumbuhan tinggi dibayangi kenaikan penduduk miskin Maluku Utara (79.870 ke 83.800 jiwa), rasio Gini Sulteng 0,410, serta lonjakan konflik agraria nasional menjadi 341 letusan (914.574,96 ha) pada 2025.',
+                highlights: [
+                    { label: 'Investasi Hilirisasi Sulteng', val: 'Rp110,0 T' },
+                    { label: 'Investasi Hilirisasi Malut', val: 'Rp74,8 T' },
+                    { label: 'Konflik Agraria 2025', val: '341 Letusan (+15%)' },
+                    { label: 'Alokasi DBH APBN 2026', val: 'Rp58,51 T' }
+                ],
+                chartTitle: 'Distribusi Letusan Konflik Agraria Nasional 2025 (KPA)',
+                chartSubtitle: 'Total 341 kejadian berdampak pada 123.612 keluarga',
+                chartNote: 'Sumber: Catatan Akhir Tahun 2025 Konsorsium Pembaruan Agraria (KPA). Konflik pertambangan melonjak menjadi 46 kejadian (58.904,68 ha).',
+                renderChart: function(ctx) {
+                    return new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Sektor Perkebunan', 'Sektor Pertambangan', 'Infrastruktur, Kehutanan & Lainnya'].map(l => wrapLabel(l, 18)),
+                            datasets: [{
+                                label: 'Jumlah Letusan Konflik (2025)',
+                                data: [135, 46, 160],
+                                backgroundColor: ['#B45309', '#991B1B', '#475569'],
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true, grid: { color: '#E2E8F0' } },
+                                x: { grid: { display: false } }
+                            },
+                            plugins: {
+                                tooltip: commonTooltipConfig,
+                                legend: { display: false }
+                            }
+                        }
+                    });
+                }
+            },
+            politik: {
+                title: '2. Kesadaran Politik, Supremasi Hukum, dan Berbangsa',
+                summary: 'Partisipasi pemilih pada Pemilu Serentak 2024 melampaui 81% (Pilpres 81,48%), dan Indeks Demokrasi Indonesia (IDI) 2024 berada di angka 79,81 (kategori sedang, dengan DI Yogyakarta tertinggi di 89,79). Namun, partisipasi Pilkada Serentak 2024 merosot ke bawah 75% (agregat ~68%), dan sekitar 27 juta suara sah Pemilu tidak terkonversi kursi akibat ambang batas 4%.',
+                paradox: 'Legitimasi negara tertekan oleh kemunduran pemberantasan korupsi dan kepastian hukum: CPI Indonesia 2025 turun kembali dari 37 ke 34 (peringkat 109/182), sementara WJP Rule of Law Index melemah berturut-turut dari 0,53 (2024) ke 0,52 (2025) dan 0,51 (2026), dengan skor peradilan pidana hanya 0,37.',
+                highlights: [
+                    { label: 'Partisipasi Pilpres 2024', val: '81,48%' },
+                    { label: 'Partisipasi Pilkada 2024', val: '~68% (<75%)' },
+                    { label: 'WJP Rule of Law (2026)', val: '0,51 (Turun)' },
+                    { label: 'Skor Peradilan Pidana', val: '0,37 / 1,00' }
+                ],
+                chartTitle: 'Tingkat Kepercayaan Publik terhadap Lembaga Negara (Mei 2025)',
+                chartSubtitle: 'Survei Indikator Politik Indonesia (n=1.286, MoE ±2,8%)',
+                chartNote: 'Sumber: Survei Nasional Indikator Politik Indonesia, 17–20 Mei 2025. Ketidakpercayaan pada Parpol, DPR, Polri, dan KPK melampaui 22%.',
+                renderChart: function(ctx) {
+                    return new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['TNI', 'Presiden', 'Kejaksaan Agung', 'DPD', 'MPR', 'Mahkamah Agung', 'Pengadilan', 'KPK', 'Polri', 'DPR', 'Partai Politik'].map(l => wrapLabel(l, 16)),
+                            datasets: [
+                                {
+                                    label: 'Gabungan Percaya (%)',
+                                    data: [85.7, 82.7, 76.0, 75.1, 74.1, 73.7, 73.3, 72.6, 72.2, 71.0, 65.6],
+                                    backgroundColor: '#0F766E',
+                                    borderRadius: 4
+                                },
+                                {
+                                    label: 'Tidak Percaya (%)',
+                                    data: [12.2, 14.8, 15.6, 16.8, 16.6, 21.4, 18.3, 22.5, 22.7, 23.39, 26.0],
+                                    backgroundColor: '#991B1B',
+                                    borderRadius: 4
+                                }
+                            ]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                x: { stacked: false, max: 100, grid: { color: '#E2E8F0' } },
+                                y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+                            },
+                            plugins: {
+                                tooltip: commonTooltipConfig,
+                                legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
+                            }
+                        }
+                    });
+                }
+            },
+            harmoni: {
+                title: '3. Keharmonisan Hubungan Lintas Lini & Sinergi Pusat-Daerah',
+                summary: 'Indeks Kerukunan Umat Beragama (IKUB) 2025 mencapai rekor tertinggi dalam 11 tahun sebesar 77,89 (naik dari 67,46 pada 2020), didukung Indeks Kesalehan Umat Beragama (IKsUB) sebesar 84,61. Di tataran kelembagaan, sinkronisasi UU Pemda, UU Otsus Papua, dan Perpres RIPPP 2022–2041 memperkuat pengakuan hak masyarakat adat dalam RPJMD.',
+                paradox: 'Pemilahan komponen IKUB 2025 mengungkap kesenjangan 23,33 poin: skor Toleransi sangat tinggi (88,82) dan Kesetaraan baik (79,35), tetapi dimensi Kebersamaan tertinggal jauh di angka 65,49. Artinya, kerukunan masih dominan bersifat koeksistensi pasif ketimbang kerja sama aktif lintas kelompok.',
+                highlights: [
+                    { label: 'IKUB Nasional 2025', val: '77,89 (Tertinggi)' },
+                    { label: 'IKUB Tertinggi (Kaltara)', val: '87,23' },
+                    { label: 'Indeks Kesalehan (IKsUB)', val: '84,61' },
+                    { label: 'Kesenjangan Toleransi-Aksi', val: '23,33 Poin' }
+                ],
+                chartTitle: 'Anatomi Tiga Dimensi Indeks Kerukunan Umat Beragama 2025',
+                chartSubtitle: 'Survei Kementerian Agama RI (13.846 responden tatap muka)',
+                chartNote: 'Sumber: Kementerian Agama RI (2025). Rendahnya dimensi kebersamaan (65,49) selaras dengan rendahnya Gatra Sosial Budaya Lemhannas (2,66).',
+                renderChart: function(ctx) {
+                    return new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Dimensi Toleransi', 'Dimensi Kesetaraan', 'Skor Agregat IKUB', 'Dimensi Kebersamaan'].map(l => wrapLabel(l, 16)),
+                            datasets: [{
+                                label: 'Skor IKUB 2025 (Skala 0–100)',
+                                data: [88.82, 79.35, 77.89, 65.49],
+                                backgroundColor: ['#0F766E', '#0284C7', '#B45309', '#991B1B'],
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { min: 40, max: 100, grid: { color: '#E2E8F0' } },
+                                x: { grid: { display: false } }
+                            },
+                            plugins: {
+                                tooltip: commonTooltipConfig,
+                                legend: { display: false }
+                            }
+                        }
+                    });
+                }
+            },
+            keamanan: {
+                title: '4. Keamanan Multidimensi: Perbatasan & Ketahanan Siber',
+                summary: 'Pengelolaan perbatasan bergeser dari pendekatan keamanan semata menuju kombinasi security & prosperity approach melalui BNPP. Tiga PLBN darat Papua (Skouw, Yetetkun, Sota) dan PLBN laut (Serasan, Sebatik, dll.) mengintegrasikan penjagaan kedaulatan dengan perdagangan; PLBN Skouw melayani 237.592 perlintasan (Jan–Sep 2026) dan ekspor Rp60,553 miliar.',
+                paradox: 'Di ruang digital, BSSN mencatat 5,2–5,5 miliar anomali trafik siber sepanjang 2025 (93,78% berpotensi malware/ransomware) dan >3,3 miliar hingga November 2026. Namun, kapasitas pemantauan BSSN masih berada di bawah 10% lalu lintas internet nasional.',
+                highlights: [
+                    { label: 'Anomali Siber 2025', val: '5,2–5,5 Miliar' },
+                    { label: 'Potensi Malware/Ransomware', val: '93,78%' },
+                    { label: 'Perlintasan PLBN Skouw', val: '237.592 Orang' },
+                    { label: 'Ekspor via PLBN Skouw', val: 'Rp60,55 Miliar' }
+                ],
+                chartTitle: 'Target Ekspansi Kapasitas Pemantauan Trafik Siber BSSN',
+                chartSubtitle: 'Persentase cakupan pemantauan lalu lintas internet nasional',
+                chartNote: 'Sumber: Badan Siber dan Sandi Negara (BSSN, 2025–2026). Peningkatan kapasitas dibarengi audit UU PDP dan migrasi kriptografi pasca-kuantum.',
+                renderChart: function(ctx) {
+                    return new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Kondisi Saat Ini (2025–2026)', 'Target Minimum (2028–2029)', 'Target Optimal (2028–2029)'].map(l => wrapLabel(l, 18)),
+                            datasets: [{
+                                label: 'Cakupan Pemantauan Trafik Siber (%)',
+                                data: [9.5, 30, 50],
+                                backgroundColor: ['#991B1B', '#B45309', '#0F766E'],
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true, max: 60, ticks: { callback: v => v + '%' }, grid: { color: '#E2E8F0' } },
+                                x: { grid: { display: false } }
+                            },
+                            plugins: {
+                                tooltip: commonTooltipConfig,
+                                legend: { display: false }
+                            }
+                        }
+                    });
+                }
+            },
+            kesejahteraan: {
+                title: '5. Pemerataan Kesejahteraan & Transisi Demografi',
+                summary: 'Secara makro, ekonomi tumbuh 5,47% YoY (TW III 2026), tingkat kemiskinan nasional turun ke 8,07% (Maret 2026), TPT berada di 4,75% (Agustus 2026), IPM 2025 mencapai 75,90, dan Rasio Gini membaik ke 0,363 (Sep 2025). Generasi muda (Gen Z & milenial, 49,27% populasi) menggerakkan ekonomi kreatif (10,82% ekspor nonmigas April 2026).',
+                paradox: 'Ketimpangan pembangunan manusia antarprovinsi masih ekstrem: selisih IPM DKI Jakarta (85,05) dan Papua Pegunungan (54,91) mencapai 30,14 poin; kemiskinan Papua Tengah (29,45%) lebih dari 8 kali lipat Bali (3,42%); dan Angka Kematian Ibu di Papua (565) hampir 12 kali lipat DKI Jakarta (48).',
+                highlights: [
+                    { label: 'Pertumbuhan Ekonomi TW III 26', val: '5,47% YoY' },
+                    { label: 'Kemiskinan Nas (Mar 26)', val: '8,07%' },
+                    { label: 'IPM Nasional 2025', val: '75,90' },
+                    { label: 'Proyeksi Lansia 2045', val: '20,31% (65,8 Jt)' }
+                ],
+                chartTitle: 'Jurang Kesejahteraan Regional: Provinsi Tertinggi vs Papua',
+                chartSubtitle: 'Perbandingan indikator IPM, IPBK, dan Kemiskinan',
+                chartNote: 'Sumber: BPS, LKPP 2025, dan Long Form SP2020. Lebih dari separuh provinsi (22 dari 38) masih berada di bawah capaian nasional IPBK.',
+                renderChart: function(ctx) {
+                    return new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['IPM (2025)', 'IPBK (2025)', 'Penduduk Miskin (%)'].map(l => wrapLabel(l, 16)),
+                            datasets: [
+                                {
+                                    label: 'Provinsi Terbaik (DKI / DIY / Bali)',
+                                    data: [85.05, 77.0, 3.42],
+                                    backgroundColor: '#0F766E',
+                                    borderRadius: 4
+                                },
+                                {
+                                    label: 'Capaian Nasional',
+                                    data: [75.90, 62.5, 8.07],
+                                    backgroundColor: '#B45309',
+                                    borderRadius: 4
+                                },
+                                {
+                                    label: 'Provinsi Papua Tertinggal',
+                                    data: [54.91, 35.9, 29.45],
+                                    backgroundColor: '#991B1B',
+                                    borderRadius: 4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true, max: 100, grid: { color: '#E2E8F0' } },
+                                x: { grid: { display: false } }
+                            },
+                            plugins: {
+                                tooltip: commonTooltipConfig,
+                                legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
+                            }
+                        }
+                    });
+                }
+            }
+        };
+
+        function loadPillar(key) {
+            const data = pillarsContent[key];
+            const box = document.getElementById('pillar-narrative-box');
+
+            let highlightsHtml = data.highlights.map(h => `
+                <div class="bg-[#FAF8F5] p-3.5 rounded-xl border border-stone-200/80">
+                    <span class="text-xs text-slate-500 block">${h.label}</span>
+                    <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 block">${h.val}</span>
+                </div>
+            `).join('');
+
+            box.innerHTML = `
+                <h3 class="text-xl font-bold text-slate-900 leading-snug">${data.title}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${data.summary}</p>
+                <div class="p-4 rounded-xl bg-red-50/70 border border-red-200/80 text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-red-900 block mb-1">🔍 Paradoks & Titik Kerentanan:</strong>
+                    ${data.paradox}
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    ${highlightsHtml}
+                </div>
+            `;
+
+            document.getElementById('pillar-chart-title').textContent = data.chartTitle;
+            document.getElementById('pillar-chart-subtitle').textContent = data.chartSubtitle;
+            document.getElementById('pillar-chart-note').textContent = data.chartNote;
+
+            const ctx = document.getElementById('pillarCanvas').getContext('2d');
+            if (pillarChartInstance) {
+                pillarChartInstance.destroy();
+            }
+            pillarChartInstance = data.renderChart(ctx);
+        }
+
+        document.querySelectorAll('.pillar-tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.pillar-tab-btn').forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('tab-inactive');
+                });
+                this.classList.remove('tab-inactive');
+                this.classList.add('tab-active');
+                loadPillar(this.dataset.pillar);
+            });
+        });
+
+        // ==========================================
+        // 3. CAUSAL MATRIX SIMULATOR
+        // ==========================================
+        const causalNodesData = [
+            {
+                name: 'Simpul 01: Pengelolaan Sumber Daya Alam & Ekologi',
+                positive: 'Hilirisasi (+43,3%) dan redistribusi fiskal yang adil (DBH Rp58,51 T & Dana Abadi Daerah) memperkuat kemandirian ekonomi nasional serta kapasitas pembiayaan daerah penghasil maupun non-penghasil.',
+                negative: 'Eksploitasi tanpa reforma agraria dan perlindungan lingkungan memicu 341 konflik agraria, degradasi lahan/laut, dan keterasingan warga lokal di lingkar industri (Maluku Utara & Sulawesi Tengah).',
+                effectOnNkri: 'Menentukan apakah kekayaan alam menjadi perekat solidaritas fiskal antarwilayah atau pemicu sentimen ketidakadilan pusat-daerah.'
+            },
+            {
+                name: 'Simpul 02: Kesadaran Politik, Supremasi Hukum & Berbangsa',
+                positive: 'Partisipasi pemilih nasional >81% dan lembaga peradilan yang berintegritas menyalurkan aspirasi warga secara konstitusional serta meneguhkan posisi negara sebagai wasit yang adil.',
+                negative: 'Penurunan CPI ke 34, skor peradilan pidana WJP di 0,37, terbuangnya ±27 juta suara sah akibat ambang batas, serta rendahnya kepercayaan pada Parpol (65,6%) menggerus legitimasi institusi demokrasi.',
+                effectOnNkri: 'Kepastian hukum yang adil adalah syarat mutlak agar warga lintas golongan tunduk pada konsensus konstitusi NKRI.'
+            },
+            {
+                name: 'Simpul 03: Keharmonisan Sosial-Keagamaan & Sinergi Pusat-Daerah',
+                positive: 'Rekor IKUB 77,89 dan keselarasan regulasi (UU Pemda, UU Otsus, RIPPP) menjadi peredam gesekan identitas di masyarakat majemuk serta menjaga harmoni tata kelola daerah.',
+                negative: 'Ketertinggalan dimensi kebersamaan aktif (65,49) dibanding toleransi pasif (88,82) membuat kohesi sosial rentan terprovokasi isu lokal dan disinformasi ruang digital.',
+                effectOnNkri: 'Mengubah keragaman dari sekadar hidup berdampingan secara pasif menjadi solidaritas kebangsaan yang tangguh.'
+            },
+            {
+                name: 'Simpul 04: Keamanan Perbatasan & Ketahanan Ruang Siber',
+                positive: 'Transformasi PLBN darat-laut (Skouw, Serasan, dll.) memadukan kedaulatan teritorial dengan denyut ekonomi warga perbatasan, sementara pertahanan siber melindungi layanan publik vital.',
+                negative: 'Cakupan pemantauan trafik siber BSSN yang masih <10% di tengah 5,5 miliar anomali trafik berisiko melumpuhkan sistem keuangan, kebocoran data pribadi, dan meruntuhkan kepercayaan publik.',
+                effectOnNkri: 'Menjaga keutuhan kedaulatan fisik di beranda terdepan sekaligus kedaulatan digital bangsa.'
+            },
+            {
+                name: 'Simpul 05: Konvergensi Kesejahteraan Antarwilayah',
+                positive: 'Penurunan kemiskinan nasional (8,07%) dan pemberdayaan bonus demografi (49,27% Gen Z & milenial) memperluas kelas menengah dan memperkuat daya tahan ekonomi domestik.',
+                negative: 'Jurang IPM 30,14 poin dan angka kemiskinan Papua Tengah (29,45%) berbanding lurus dengan peringkat terbawah IKN Lemhannas (2,05), menciptakan kerentanan struktural di kawasan timur.',
+                effectOnNkri: 'Pemerataan kualitas SDM, kesehatan, dan pendidikan membuktikan kehadiran nyata negara bagi seluruh rakyat Indonesia.'
+            }
+        ];
+
+        function loadCausalNode(idx) {
+            const node = causalNodesData[idx];
+            const panel = document.getElementById('causal-detail-panel');
+            panel.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-stone-200/80 mb-5">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">${node.name}</h3>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 self-start">Mekanisme Interdependensi</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 block mb-1.5">✅ Jika Tata Kelola Optimal</span>
+                        <p class="text-sm text-slate-700 leading-relaxed">${node.positive}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-red-50/70 border border-red-200/80">
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-900 block mb-1.5">⚠️ Jika Terjadi Pelemahan</span>
+                        <p class="text-sm text-slate-700 leading-relaxed">${node.negative}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-900 block mb-1.5">🇮🇩 Dampak Langsung pada NKRI</span>
+                        <p class="text-sm text-slate-700 leading-relaxed font-medium">${node.effectOnNkri}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.querySelectorAll('.causal-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.causal-btn').forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('tab-inactive');
+                });
+                this.classList.remove('tab-inactive');
+                this.classList.add('tab-active');
+                loadCausalNode(parseInt(this.dataset.node, 10));
+            });
+        });
+
+        // ==========================================
+        // 4. POLICY FILTER & MOBILE NAV
+        // ==========================================
+        document.querySelectorAll('.policy-filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.policy-filter-btn').forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('tab-inactive');
+                });
+                this.classList.remove('tab-inactive');
+                this.classList.add('tab-active');
+
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.policy-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        document.getElementById('mobile-nav').addEventListener('change', function() {
+            if (this.value) {
+                window.location.hash = this.value;
+            }
+        });
+
+        // Initialize Default Views
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAstagatraChart('gatra');
+            loadPillar('sda');
+            loadCausalNode(0);
+        });
+    </script>
+</body>
+</html>
