@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pilar Penguatan Persatuan NKRI: Analisis Empiris & Strategis</title>
 
-    <!-- [PERBAIKAN 1] Tag favicon dipindahkan ke luar <style>, langsung di dalam <head> -->
-    <!-- [PERBAIKAN 2] Menggunakan path relatif lokal (./favicon.jpg) agar tidak diblokir hotlink Pinterest -->
-    <link rel="icon" type="image/jpeg" href="blob:https://gemini.google.com/c9a0753f-914a-4e8f-908a-70200ec7bcd5">
-    <link rel="apple-touch-icon" href="https://ityskn10.github.io/Sintesis-Ketahanan-NKRI/">
+    <!-- Gunakan referrerpolicy="no-referrer" agar Pinterest tidak memblokir akses dari GitHub Pages -->
+    <link rel="icon" type="image/jpeg" referrerpolicy="no-referrer" href="https://i.pinimg.com/736x/62/a0/b7/62a0b71fb690efc8fb3d6590f179163c.jpg?v=2">
+    <link rel="shortcut icon" type="image/jpeg" referrerpolicy="no-referrer" href="https://i.pinimg.com/736x/62/a0/b7/62a0b71fb690efc8fb3d6590f179163c.jpg?v=2">
+    <link rel="apple-touch-icon" referrerpolicy="no-referrer" href="https://i.pinimg.com/736x/62/a0/b7/62a0b71fb690efc8fb3d6590f179163c.jpg?v=2">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    ...
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Tag <link> favicon sebelumnya salah tempat di sini, sekarang sudah dipindahkan ke atas */
+	<link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/62/a0/b7/62a0b71fb690efc8fb3d6590f179163c.jpg">
+<link rel="apple-touch-icon" href="https://i.pinimg.com/736x/62/a0/b7/62a0b71fb690efc8fb3d6590f179163c.jpg">
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #FAF8F5;
@@ -58,6 +59,23 @@
     </style>
 </head>
 <body class="antialiased selection:bg-red-800 selection:text-white">
+
+    <!-- Chosen Palette: Warm Nusantara Harmony (Background: #FAF8F5 Warm Sand/Ivory, Surface: #FFFFFF, Primary Accent: #991B1B Crimson Red, Secondary Accent: #B45309 Terracotta/Amber, Supporting Neutral/Teal: #0F766E & #334155) -->
+    <!-- Application Structure Plan: The SPA is architected as an executive analytical dashboard and interactive synthesis explorer divided into 6 thematic modules rather than a linear wall of text:
+         1. Ringkasan Eksekutif & KPI Utama (Top metrics + The Central Structural Paradox).
+         2. Fondasi Astagatra & Kesenjangan Spasial (Interactive Radar/Bar explorer for Lemhannas IKN 2024-2025 & Regional Disparities).
+         3. Eksplorasi 5 Pilar Interdependen (Tabbed interactive deep-dive covering SDA & Hilirisasi, Politik & Supremasi Hukum, Harmoni Sosial & Pusat-Daerah, Keamanan Multidimensi, and Pemerataan Kesejahteraan with dedicated charts and contextual toggles).
+         4. Simulator Keterkaitan Kausal (Interactive matrix/flow allowing users to click a pillar/vulnerability to trace its ripple effects on NKRI cohesion).
+         5. Peta Jalan Rekomendasi Strategis (Actionable policy cards filterable by priority sector).
+         Why this structure: The report's core thesis is 'interdependence and structural paradox'—strong macro indicators juxtaposed against governance, legal, and regional gaps. Grouping by interactive analytical themes lets users compare macro wins with micro/regional vulnerabilities side-by-side. -->
+    <!-- Visualization & Content Choices:
+         1. Astagatra IKN 2024 & Provinsi 2025 -> Goal: Compare multi-dimensional resilience & regional gap -> Viz: Chart.js Radar (Astagatra) & Horizontal Bar (Top vs Bottom Provinces) -> Interaction: Toggle between Astagatra dimensions and Provincial IKN rankings -> Justification: Clearly exposes Gatra Sosial Budaya (2.55/2.66) and Papua DOB gaps -> Library: Chart.js Canvas.
+         2. Pilar 1: SDA & Konflik Agraria -> Goal: Contrast investment growth with agrarian conflict -> Viz: Chart.js Bar Chart (Konflik Agraria by Sector & Hilirisasi Investment) -> Interaction: Metric switcher -> Library: Chart.js Canvas.
+         3. Pilar 2: Kepercayaan Publik & Supremasi Hukum -> Goal: Show institutional trust asymmetry & CPI/WJP decline -> Viz: Chart.js Horizontal Stacked/Grouped Bar for Public Trust (TNI 85.7% vs Parpol 65.6%) + KPI cards for CPI (37->34) & WJP (0.53->0.51) -> Interaction: Sort trust data -> Library: Chart.js Canvas.
+         4. Pilar 3: Harmoni Sosial (IKUB 2025) -> Goal: Highlight the gap between passive tolerance (88.82) and active togetherness (65.49) -> Viz: Chart.js Bar/Doughnut comparison -> Interaction: Dimension detail selector -> Library: Chart.js Canvas.
+         5. Pilar 4 & 5: Kesejahteraan Regional & Keamanan Siber -> Goal: Visualize stark regional welfare gaps (IPM, Kemiskinan, AKB/AKI) -> Viz: Chart.js Grouped Bar comparing Nasional, Tertinggi, and Papua -> Interaction: Indicator selector (IPM, Kemiskinan, IPBK, AKB) -> Library: Chart.js Canvas.
+         6. Sintesis Kausal -> Goal: Organize interdependent relationships -> Viz: Interactive HTML/Tailwind Grid & Dynamic Detail Panel -> Interaction: Click any of the 5 pillars to view its positive impact, structural risk, and causal link -> NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
     <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
